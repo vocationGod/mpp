@@ -3,6 +3,7 @@
 #include <mpp/core/format.hpp>
 #include <functional>
 #include <memory>
+#include <string>
 
 namespace mpp {
 
@@ -31,6 +32,8 @@ public:
 
     bool isValid() const;
 
+    int planeCount() const;
+
     int sizeInBytes() const;
 
     mpp::Format format() const;
@@ -42,6 +45,10 @@ public:
 
     int64_t pts() const;
     void setPts(const int64_t& pts);
+
+public:
+    bool load(const std::string& path);
+    bool save(const std::string& path);
 
 private:
     class Private;

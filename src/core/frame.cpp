@@ -6,7 +6,12 @@
 #include <unistd.h>
 #include <fcntl.h>
 #endif
-#include <string>
+
+#define MPP_FORMAT_CREATE_CASE(name, value, m0, m1, m2, m3, m4, m5)    case mpp::Format::name : planes = m0; bits = m1; hs = m2; vs = m3; wa = m4; ha = m5; break;
+#define MPP_FORMAT_META_DATA(format, planes, bits, hs, vs, wa, ha) \
+    switch(format) { \
+        MPP_FORMAT_TOKENS(MPP_FORMAT_CREATE_CASE) \
+    }
 
 class mpp::Frame::Private
 {
@@ -66,12 +71,8 @@ mpp::Frame::Frame(int handle, uint8_t *bits[3], int width, int height, Format fo
     if(d->sizeInBytes <= 0) {
 
         /** 提取元信息 */
-        int planes = 0, bits = 0, hs = 0, vs = 0, wa = 0, ha = 0, align = 64;
-        switch(format) {
-#define CREATE_CASE(name, value, m0, m1, m2, m3, m4, m5)    case mpp::Format::name : planes = m0; bits = m1; hs = m2; vs = m3; wa = m4; ha = m5; break;
-            MPP_FORMAT_TOKENS(CREATE_CASE)
-#undef  CREATE_CASE 
-        }
+        int planes = 0, bits = 0, hs = 0, vs = 0, wa = 0, ha = 0;
+        MPP_FORMAT_META_DATA(format, planes, bits, hs, vs, wa, ha);
 
         /** 计算linesize与sizeInBytes */
         d->sizeInBytes      = 0;
@@ -196,6 +197,13 @@ bool mpp::Frame::isValid() const
     return !(d->width <= 0 || d->height <= 0 || d->sizeInBytes <= 0 || d->linesize[0] <= 0 || !d->bits[0] || d->format == mpp::Format::NONE);
 }
 
+int mpp::Frame::planeCount() const
+{
+    int planes = 0, bits = 0, hs = 0, vs = 0, wa = 0, ha = 0;
+    MPP_FORMAT_META_DATA(d->format, planes, bits, hs, vs, wa, ha);
+    return planes;
+}
+
 int mpp::Frame::sizeInBytes() const
 {
     return d->sizeInBytes;
@@ -229,4 +237,90 @@ int64_t mpp::Frame::pts() const
 void mpp::Frame::setPts(const int64_t &pts)
 {
     d->pts = pts;
+}
+
+bool mpp::Frame::load(const std::string &path)
+{
+    if(path.empty() || !isValid()) {
+        return false;
+    }
+
+    int planes = 0, bits = 0, hs = 0, vs = 0, wa = 0, ha = 0;
+    MPP_FORMAT_META_DATA(d->format, planes, bits, hs, vs, wa, ha);
+
+    FILE* fp = fopen(path.c_str(), "rb");
+    if(!fp) {
+        return false;
+    }
+
+    for(int i=0; i<planes; ++i) {
+        if(!d->bits[i]) {
+            continue;
+        }
+
+        auto mbits = (planes == 2 && i > 0) ? (bits * 2) : bits;
+        auto mhs   = (planes == 1 || i > 0) ? hs : 0;
+        auto mvs   = (planes == 1 || i > 0) ? vs : 0;
+
+        auto width  = d->width  >> mhs;
+        auto height = d->height >> mvs;
+        
+        auto bytes = (width * mbits + 7) / 8;
+
+        auto ptr = d->bits[i];
+        for(int y=0; y<height; ++y) {
+            if(fread(ptr, 1, bytes, fp) != bytes) {
+                fclose(fp);
+                return false;
+            }
+
+            ptr += d->linesize[i];
+        }
+    }
+
+    fclose(fp);
+    return true;
+}
+
+bool mpp::Frame::save(const std::string &path)
+{
+    if(path.empty() || !isValid()) {
+        return false;
+    }
+
+    int planes = 0, bits = 0, hs = 0, vs = 0, wa = 0, ha = 0;
+    MPP_FORMAT_META_DATA(d->format, planes, bits, hs, vs, wa, ha);
+
+    FILE* fp = fopen(path.c_str(), "wb");
+    if(!fp) {
+        return false;
+    }
+
+    for(int i=0; i<planes; ++i) {
+        if(!d->bits[i]) {
+            continue;
+        }
+
+        auto mbits = (planes == 2 && i > 0) ? (bits * 2) : bits;
+        auto mhs   = (planes == 1 || i > 0) ? hs : 0;
+        auto mvs   = (planes == 1 || i > 0) ? vs : 0;
+
+        auto width  = d->width  >> mhs;
+        auto height = d->height >> mvs;
+        
+        auto bytes = (width * mbits + 7) / 8;
+
+        auto ptr = d->bits[i];
+        for(int y=0; y<height; ++y) {
+            if(fwrite(ptr, 1, bytes, fp) != bytes) {
+                fclose(fp);
+                return false;
+            }
+
+            ptr += d->linesize[i];
+        }
+    }
+
+    fclose(fp);
+    return true;
 }
