@@ -5,6 +5,7 @@ target_sources(MppCore
     PRIVATE
         frame.cpp
         fragment.cpp
+        pluginloader.cpp
 )
 
 target_include_directories(MppCore
