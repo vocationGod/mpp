@@ -4,6 +4,7 @@ add_library(mpp::core ALIAS MppCore)
 target_sources(MppCore
     PRIVATE
         frame.cpp
+        fragment.cpp
 )
 
 target_include_directories(MppCore
