@@ -239,6 +239,11 @@ void mpp::Frame::setPts(const int64_t &pts)
     d->pts = pts;
 }
 
+bool mpp::Frame::fflush() const
+{
+    return false;
+}
+
 bool mpp::Frame::load(const std::string &path)
 {
     if(path.empty() || !isValid()) {

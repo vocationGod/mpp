@@ -3,7 +3,6 @@
 #include <mpp/core/media.hpp>
 #include <functional>
 #include <memory>
-#include <string>
 
 namespace mpp {
 

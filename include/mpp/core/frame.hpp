@@ -47,6 +47,9 @@ public:
     void setPts(const int64_t& pts);
 
 public:
+    bool fflush() const;
+
+public:
     bool load(const std::string& path);
     bool save(const std::string& path);
 
