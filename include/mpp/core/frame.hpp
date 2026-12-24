@@ -17,6 +17,12 @@ public:
     explicit Frame(int width, int height, Format format);
     ~Frame();
 
+    Frame(Frame&&) = delete;
+    Frame(const Frame&) = delete;
+
+    Frame& operator=(Frame&&) = delete;
+    Frame& operator=(const Frame&) = delete;
+
 public:
     int width() const;
     int height() const;
