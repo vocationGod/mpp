@@ -1,0 +1,44 @@
+#pragma once
+#include <mpp/core/export.hpp>
+#include <mpp/core/format.hpp>
+#include <functional>
+#include <memory>
+
+namespace mpp {
+
+class MPP_API Frame final
+{
+public:
+    using CleanupFunction = std::function<void()>;
+
+public:
+    explicit Frame(int handle, uint8_t* bits[3], int width, int height, Format format, int sizeInBytes, int linesize[3], CleanupFunction cleanup = nullptr);
+    explicit Frame(uint8_t* bits[3], int width, int height, Format format, int sizeInBytes, int linesize[3], CleanupFunction cleanup = nullptr);
+    explicit Frame(int width, int height, Format format);
+    ~Frame();
+
+public:
+    int width() const;
+    int height() const;
+
+    int handle() const;
+
+    bool isValid() const;
+
+    int sizeInBytes() const;
+
+    mpp::Format format() const;
+
+    int linesize(int plane = 0) const;
+
+    uint8_t* bits(int plane = 0);
+    const uint8_t* bits(int plane = 0) const;
+
+    int64_t pts() const;
+    void setPts(const int64_t& pts);
+
+private:
+    class Private;
+    std::unique_ptr<Private> d;
+};
+}

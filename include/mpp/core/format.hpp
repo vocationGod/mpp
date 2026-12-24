@@ -5,16 +5,16 @@
 #undef MPP_FORMAT_TOKENS
 #endif
 
-#ifndef MPP_MAX_PLANES
-#define MPP_MAX_PLANES 3
-#endif
-
-/** 图像帧格式
- *  planes: 1=packed 2=semi-planar(色度交织) 3=planar
- *  bits  : 一个存储单元的位数
- *          planar/semi = 单分量位数(8/10)；packed = 打包组/像素位数(YUYV=32 RGB888=24 RAW=10)
- *  hs/vs : 色度降采样 log2；packed 时表示打包组覆盖的像素
- *  wa/ha : 宽高粒度
+/** 图像帧格式元信息表
+ *  F(Name, Value, Planes, Bits, Hs, Vs, Wa, Ha)
+ *  
+ *  Planes: 平面数 (1=Packed, 2=Semi-Planar, 3=Planar)
+ *  Bits  : 存储单元位数 
+ *          - Planar/Semi: 单分量位宽 (8/10/12/16)
+ *          - Packed: 打包组/像素位宽 (YUYV=32, RGB888=24, RAW10=10)
+ *  Hs/Vs : 色度水平/垂直降采样 log2 
+ *          - Packed 格式表示打包组覆盖的像素跨度 (如 YUYV Hs=1 表示 2px 一组)
+ *  Wa/Ha : 宽高粒度 (格式固有的最小对齐单位，如 420 必须偶数)
  */
 #define MPP_FORMAT_TOKENS(F) \
     /* YYYY...                      (1 plane) */ \
