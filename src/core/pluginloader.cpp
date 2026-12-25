@@ -1,78 +1,89 @@
 #include "pluginloader.hpp"
-#include "plugin.hpp"
+#include "library.hpp"
 
-class mpp::PluginLoader::Private 
+class mpp::PluginLoader::Private
 {
     friend class PluginLoader;
 private:
-    /** 库文件路径 */
-    std::string fileName = "";
+    /** 库 */
+    std::unique_ptr<Library> library;
 
-    /** 模块名称 */
-    std::string moduleName = "";
-
-    /** 错误信息 */
-    std::string errorString = "";
+    /** 模块 */
+    std::string mod;
 };
 
-mpp::PluginLoader::PluginLoader(const std::string &fileName, const std::string &moduleName)
-    : d(std::unique_ptr<Private>(new Private()))
+std::shared_ptr<mpp::PluginLoader> mpp::PluginLoader::gen(const std::string &path, const std::string &mod, std::string &errorString)
 {
-    /** 库文件路径 */
-    setFileName(fileName);
+    auto pluginLoader = std::shared_ptr<mpp::PluginLoader>(new PluginLoader(path, mod));
+    if(!pluginLoader->d->library->load()) {
+        errorString = pluginLoader->d->library->errorString();
+        return nullptr;
+    }
 
-    /** 模块名称 */
-    setModuleName(moduleName);
+    errorString = "";
+    return pluginLoader;
 }
 
 mpp::PluginLoader::~PluginLoader()
 {
-    if(isLoaded()) {
-        unload();
-    }
+    d->library = nullptr;
 }
 
-bool mpp::PluginLoader::load()
+std::string mpp::PluginLoader::mod() const
 {
-    return false;
+    return d->mod;
 }
 
-bool mpp::PluginLoader::unload()
+void mpp::PluginLoader::setMod(const std::string &mod)
 {
-    return false;
-}
-
-bool mpp::PluginLoader::isLoaded() const
-{
-    return false;
-}
-
-std::string mpp::PluginLoader::fileName() const
-{
-    return d->fileName;
-}
-
-void mpp::PluginLoader::setFileName(const std::string &fileName)
-{
-    d->fileName = fileName;
-}
-
-std::string mpp::PluginLoader::moduleName() const
-{
-    return d->moduleName;
-}
-
-void mpp::PluginLoader::setModuleName(const std::string &moduleName)
-{
-    d->moduleName = moduleName;
+    d->mod = mod;
 }
 
 std::string mpp::PluginLoader::errorString() const
 {
-    return d->errorString;
+    return d->library->errorString();
 }
 
 std::shared_ptr<mpp::Plugin> mpp::PluginLoader::instantiate()
+{   
+    using MPPTypeMod_t      = const char*(*)();
+    using MPPTypeNew_t      = mpp::Plugin*(*)();
+    using MPPTypeDelete_t   = void(*)(mpp::Plugin*);
+
+    if(!d->mod.empty()) {
+        auto MPPTypeMod = reinterpret_cast<MPPTypeMod_t>(d->library->resolve("MPPTypeMod"));
+        if(!MPPTypeMod) {
+            return nullptr;
+        }
+
+        auto mod = MPPTypeMod();
+        if(!mod) {
+            return nullptr;
+        }
+
+        if(mod != d->mod) {
+            return nullptr;
+        }
+    }
+
+    auto MPPTypeNew    = reinterpret_cast<MPPTypeNew_t>(d->library->resolve("MPPTypeNew"));
+    auto MPPTypeDelete = reinterpret_cast<MPPTypeDelete_t>(d->library->resolve("MPPTypeDelete"));
+    if(!MPPTypeNew || !MPPTypeDelete) {
+        return nullptr;
+    }
+
+    auto plugin = MPPTypeNew();
+    if(!plugin) {
+        return nullptr;
+    }
+
+    auto self = shared_from_this();
+    return std::shared_ptr<Plugin>(plugin, [self, MPPTypeDelete](Plugin* plugin){ MPPTypeDelete(plugin); });
+}
+
+mpp::PluginLoader::PluginLoader(const std::string &path, const std::string &mod)
+    : d(std::unique_ptr<Private>(new Private()))
 {
-    return std::shared_ptr<mpp::Plugin>();
+    d->mod     = mod;
+    d->library = std::unique_ptr<Library>(new Library(path));
 }

@@ -4,6 +4,7 @@ add_library(mpp::core ALIAS MppCore)
 target_sources(MppCore
     PRIVATE
         frame.cpp
+        library.cpp
         fragment.cpp
         pluginloader.cpp
 )
