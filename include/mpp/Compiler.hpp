@@ -52,12 +52,18 @@
     #else
         #define MPP_API         __declspec(dllimport)
     #endif  
-    #define MPP_REGISTER_API    __declspec(dllexport)
 #elif defined(MPP_LINUX_OS)
     #define MPP_API             __attribute__((visibility("default")))
-    #define MPP_REGISTER_API    __attribute__((visibility("default")))
 #else
     #define MPP_API
+#endif
+
+#if defined(MPP_WIN_OS)  
+    #define MPP_REGISTER_API    __declspec(dllexport)
+#elif defined(MPP_LINUX_OS)
+    #define MPP_REGISTER_API    __attribute__((visibility("default")))
+#else
+    #define MPP_REGISTER_API
 #endif
 
 #define MPP_REGISTER_CONSTRUCTOR        ____constructor____
