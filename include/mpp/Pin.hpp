@@ -29,15 +29,20 @@ public:
     {
         return !(m_isRunning = false);
     }
-
-    bool isRunning()
+    /** need override */
+    virtual int descriptor() const
     {
-        return m_isRunning;
+        return -1;
     }
     /** need override */
     virtual Ctrl* query(const std::string&) 
     { 
         return nullptr; 
+    }
+
+    bool isRunning()
+    {
+        return m_isRunning;
     }
 
     template <typename T> T* query()
