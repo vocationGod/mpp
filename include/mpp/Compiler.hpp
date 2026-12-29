@@ -36,7 +36,8 @@
 #undef MPP_REGISTER_CONSTRUCTOR
 #endif
 
-#define MPP_STR(x)  #x
+#define MPP_STR_IMPL(x)     #x
+#define MPP_STR(x)          MPP_STR_IMPL(x)
 
 #if defined(_WIN32) || defined(__CYGWIN__)
     #define MPP_WIN_OS
