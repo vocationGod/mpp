@@ -1,0 +1,51 @@
+#pragma once
+#include <mpp/Compiler.hpp>
+#include <memory>
+#include <string>
+
+namespace mpp {
+class Ctrl;
+class MPP_API Pin
+{
+public:
+    explicit Pin() : m_isRunning(false) {}
+    virtual ~Pin() = default;
+
+    Pin(Pin&&) = delete;
+    Pin(const Pin&) = delete;
+
+    Pin& operator=(Pin&&) = delete;
+    Pin& operator=(const Pin&) = delete;
+
+public:
+    /** need override */
+    virtual bool resume()
+    {
+        return (m_isRunning = true);
+    }
+    /** need override */
+    virtual bool pause()
+    {
+        return !(m_isRunning = false);
+    }
+
+    bool isRunning()
+    {
+        return m_isRunning;
+    }
+    /** need override */
+    virtual Ctrl* query(const std::string&) 
+    { 
+        return nullptr; 
+    }
+
+    template <typename T> T* query()
+    {
+        auto ctrl = query(unique_iid<T>());
+        return ctrl ? static_cast<T*>(ctrl) : nullptr;
+    }
+
+private:
+    bool m_isRunning;
+};
+}
