@@ -1,8 +1,9 @@
 #include "Camera.hpp"
+#include "Factory.hpp"
 
 class mpp::Camera::Private
 {
-    friend class Private;
+    friend class Camera;
 private:
     /** 输入格式 */
     Format format = Format::NONE;
@@ -16,15 +17,19 @@ private:
     int capacity = 0;
 };
 
-std::shared_ptr<Camera> mpp::Camera::gen(const std::string &device, int width, int height, Format format, int capacity)
+std::shared_ptr<mpp::Camera> mpp::Camera::generate(const std::string &device, int width, int height, Format format, int capacity)
 {
     if(device.empty() || width <= 0 || height <= 0 || format == Format::NONE || capacity < 2) {
         return nullptr;
     }
 
-    /** 构建插件 */
-
-    return std::shared_ptr<Camera>();
+    return Factory::generate<Camera>("MPP_CAMERA_DIR", MPP_STR(MPP_REGISTER_CAMERA_MOD), [&](Camera* camera){
+        camera->d->width    = width;
+        camera->d->height   = height;
+        camera->d->format   = format;
+        camera->d->device   = device;
+        camera->d->capacity = capacity; 
+    });
 }
 
 mpp::Camera::~Camera()
@@ -32,12 +37,12 @@ mpp::Camera::~Camera()
     /** 在派生类中调用pause() */
 }
 
-bool mpp::Camera::resume()
+bool mpp::Camera::start()
 {
     return (d->isRunning = true);
 }
 
-bool mpp::Camera::pause()
+bool mpp::Camera::stop()
 {
     return !(d->isRunning = false);
 }
@@ -59,7 +64,7 @@ int mpp::Camera::capacity() const
 
 mpp::Format mpp::Camera::format() const
 {
-    return d->height;
+    return d->format;
 }
 
 bool mpp::Camera::isRunning() const

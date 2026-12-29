@@ -15,9 +15,9 @@ public:
 
 public:
     /** need override */
-    virtual bool resume();
+    virtual bool start();
     /** need override */
-    virtual bool pause();
+    virtual bool stop();
     /** need override */
     virtual std::shared_ptr<In> in(const std::string& stream) = 0;
 

@@ -11,14 +11,14 @@ public:
     using Out = mpp::Out<Frame>;
 
 public:
-    static std::shared_ptr<Camera> gen(const std::string& device, int width, int height, Format format, int capacity = 5);
+    static std::shared_ptr<Camera> generate(const std::string& device, int width, int height, Format format, int capacity = 5);
     virtual ~Camera();
 
 public:
     /** need override */
-    virtual bool resume();
+    virtual bool start();
     /** need override */
-    virtual bool pause();
+    virtual bool stop();
     /** need override */
     virtual std::shared_ptr<Out> out(int index = 0) = 0;
 

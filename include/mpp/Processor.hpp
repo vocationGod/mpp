@@ -5,29 +5,28 @@
 
 namespace mpp {
 class Frame;
-class Fragment;
-class MPP_API Decoder
+class MPP_API Processor
 {
 public:
     using Out = mpp::Out<Frame>;
-    using In  = mpp::In<Fragment>;
+    using In  = mpp::In<Frame>;
 
 public:
-    static std::shared_ptr<Decoder> gen();
-    virtual ~Decoder();
+    static std::shared_ptr<Processor> gen();
+    virtual ~Processor();
 
 public:
     /** need override */
-    virtual bool resume();
+    virtual bool start();
     /** need override */
-    virtual bool pause();
+    virtual bool stop();
     /** need override */
     virtual std::shared_ptr<In> in(int index = 0) = 0;
     /** need override */
     virtual std::shared_ptr<Out> out(int index = 0) = 0;
 
 protected:
-    explicit Decoder();
+    explicit Processor();
 
 private:
     class Private;

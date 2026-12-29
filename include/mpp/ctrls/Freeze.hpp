@@ -13,3 +13,10 @@ public:
     virtual bool setFrozen(bool frozen) = 0;    
 };
 }
+
+#ifdef Freeze_iid
+#undef Freeze_iid
+#endif
+
+#define Freeze_iid "mpp.capability.Freeze/1.0"
+MPP_DECLARE_CTRL(mpp::Freeze, Freeze_iid)

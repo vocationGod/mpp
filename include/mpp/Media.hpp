@@ -63,4 +63,14 @@ enum class Media : uint32_t
     MPP_MEDIA_TOKENS(CREATE_ENUM)
 #undef  CREATE_ENUM   
 };
+
+inline const char* toString(Media media)
+{
+    switch(media) {
+#define CREATE_CASE(enumerator, ...)    case mpp::Media::enumerator: return #enumerator;
+        MPP_MEDIA_TOKENS(CREATE_CASE)
+#undef  CREATE_CASE
+    }
+    return "NONE";
+}
 }

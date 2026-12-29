@@ -18,4 +18,4 @@ public:
 
 template <typename T> inline const char* unique_iid() = delete;
 }
-#define MPP_DECLARE_CTRL(IFace, IID)    template<> inline const char* unique_iid<IFace>() { return IID; }
+#define MPP_DECLARE_CTRL(IFace, IID)    template<> inline const char* mpp::unique_iid<IFace>() { return IID; }

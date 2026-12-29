@@ -101,4 +101,14 @@ enum class Format : uint32_t
     MPP_FORMAT_TOKENS(CREATE_ENUM)
 #undef  CREATE_ENUM 
 };
+
+inline const char* toString(Format format)
+{
+    switch(format) {
+#define CREATE_CASE(enumerator, ...)    case mpp::Format::enumerator: return #enumerator;
+        MPP_FORMAT_TOKENS(CREATE_CASE)
+#undef  CREATE_CASE
+    }
+    return "NONE";
+}
 }
