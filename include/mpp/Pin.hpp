@@ -40,7 +40,7 @@ public:
         return nullptr; 
     }
 
-    bool isRunning()
+    bool isRunning() const
     {
         return m_isRunning;
     }
