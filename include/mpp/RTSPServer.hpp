@@ -10,7 +10,7 @@ public:
     using In = mpp::In<Fragment>;
 
 public:
-    static std::shared_ptr<RTSPServer> gen();
+    static std::shared_ptr<RTSPServer> generate(int port);
     virtual ~RTSPServer();
 
 public:
@@ -20,6 +20,8 @@ public:
     virtual bool stop();
     /** need override */
     virtual std::shared_ptr<In> in(const std::string& stream) = 0;
+    /** 端口 */
+    int port() const;
 
 protected:
     /** internal */
