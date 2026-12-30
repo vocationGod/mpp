@@ -38,7 +38,7 @@ public:
     constexpr bool empty() const noexcept                       { return value == 0; }
 
     constexpr explicit operator bool() const noexcept           { return value != 0; }
-    constexpr operator value_type() const noexcept              { return value; }
+    constexpr explicit operator value_type() const noexcept              { return value; }
 
 private:
     value_type value;
