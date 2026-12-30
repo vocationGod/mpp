@@ -79,6 +79,20 @@ int main(int argc, char* argv[])
             }
         }
 
+        /** 保存第10帧图片 */
+        if(count == 10) {
+            static bool saved = false;
+            if(!saved) {
+                saved = frame->save("test.yuv");
+
+                if(saved) {
+                    std::cout << "save success, linesize[" << frame->linesize(0) << "," << frame->linesize(1) << "," << frame->linesize(2) << "]\n";
+                }else {
+                    std::cout << "save error, linesize[" << frame->linesize(0) << "," << frame->linesize(1) << "," << frame->linesize(2) << "]\n";
+                }
+            }
+        }
+
         /** 打印输出 */
         std::cout << "[" << count << "] " << frame->width() << "x" << frame->height() << "@" << mpp::toString(frame->format()) << "-" << frame->handle() << "\n";
     }
