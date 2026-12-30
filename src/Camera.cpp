@@ -77,6 +77,11 @@ std::string mpp::Camera::device() const
     return d->device;
 }
 
+void mpp::Camera::setRunning(bool isRunning)
+{
+    d->isRunning = isRunning;
+}
+
 mpp::Camera::Camera()
     : d(std::unique_ptr<Private>(new Private()))
 {

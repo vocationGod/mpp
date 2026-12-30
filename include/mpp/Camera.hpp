@@ -37,6 +37,10 @@ public:
     std::string device() const;
 
 protected:
+    /** internal */
+    void setRunning(bool isRunning);
+
+protected:
     explicit Camera();
 
 private:

@@ -51,6 +51,13 @@ public:
         return ctrl ? static_cast<T*>(ctrl) : nullptr;
     }
 
+protected:
+    /** internal */
+    void setRunning(bool isRunning)
+    {
+        m_isRunning = isRunning;
+    }
+
 private:
     bool m_isRunning;
 };

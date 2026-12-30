@@ -22,6 +22,10 @@ public:
     virtual std::shared_ptr<In> in(const std::string& stream) = 0;
 
 protected:
+    /** internal */
+    void setRunning(bool isRunning);
+
+protected:
     explicit RTSPServer();
 
 private:

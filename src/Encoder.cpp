@@ -77,6 +77,11 @@ bool mpp::Encoder::isRunning() const
     return d->isRunning;
 }
 
+void mpp::Encoder::setRunning(bool isRunning)
+{
+    d->isRunning = isRunning;
+}
+
 mpp::Encoder::Encoder()
     : d(std::unique_ptr<Private>(new Private()))
 {

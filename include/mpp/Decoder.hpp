@@ -27,6 +27,10 @@ public:
     virtual std::shared_ptr<Out> out(int index = 0) = 0;
 
 protected:
+    /** internal */
+    void setRunning(bool isRunning);
+
+protected:
     explicit Decoder();
 
 private:

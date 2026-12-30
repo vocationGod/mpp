@@ -43,6 +43,10 @@ public:
     bool isRunning() const;
 
 protected:
+    /** internal */
+    void setRunning(bool isRunning);
+
+protected:
     explicit Encoder();
 
 private:
