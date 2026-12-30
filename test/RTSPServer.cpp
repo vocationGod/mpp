@@ -89,9 +89,6 @@ int main(int argc, char* argv[])
     /** 编码线程 */
     int count = 0;
     std::thread encoderThread([&](){
-        bool hasKey = false;
-        FILE* fp = fopen("test.h265", "wb");
-
         while(!stop) {
             auto fragment = encoder->out()->acquire(100);
             if(!fragment || fragment->empty()) {
@@ -102,24 +99,10 @@ int main(int argc, char* argv[])
             server->in("live1")->submit(fragment);
             server->in("live2")->submit(fragment);
 
-            /** 必须从第一个关键帧保存，否则有些播放器不能正常播放 */
-            if(fragment->type() == mpp::Fragment::SPS || fragment->type() == mpp::Fragment::PPS || fragment->type() == mpp::Fragment::IDRSLICE) {
-                if(!hasKey) {
-                    hasKey = true;
-                }
-            }
-
-            if(hasKey) {
-                fwrite(fragment->bits(), 1, fragment->sizeInBytes(), fp);
-            }
-
-            ++count;
-
             /** 打印输出 */
+            ++count;
             std::cout << "[" << count << "] " << fragment->sizeInBytes() << "\n";
         }
-
-        fclose(fp);
     });
 
     if(cameraThread.joinable()) {
@@ -139,9 +122,6 @@ int main(int argc, char* argv[])
     fdList.push_back(pollfd{.fd = encoder->out()->descriptor(), .events = POLLIN, .revents = 0});
 
     int count = 0;
-    bool hasKey = false;
-    FILE* fp = fopen("test.h265", "wb");
-
     while(!stop) {
         auto retval = poll(fdList.data(), fdList.size(), 100);
         if(retval <= 0) {
@@ -173,27 +153,13 @@ int main(int argc, char* argv[])
                 server->in("live1")->submit(fragment);
                 server->in("live2")->submit(fragment);
 
-                /** 必须从第一个关键帧保存，否则有些播放器不能正常播放 */
-                if(fragment->type() == mpp::Fragment::SPS || fragment->type() == mpp::Fragment::PPS || fragment->type() == mpp::Fragment::IDRSLICE) {
-                    if(!hasKey) {
-                        hasKey = true;
-                    }
-                }
-
-                if(hasKey) {
-                    fwrite(fragment->bits(), 1, fragment->sizeInBytes(), fp);
-                }
-
-                ++count;
-
                 /** 打印输出 */
+                ++count;
                 std::cout << "[" << count << "] " << fragment->sizeInBytes() << "\n";
             }
 
         }
     }
-    
-    fclose(fp);
 #endif
 
     return 0;
