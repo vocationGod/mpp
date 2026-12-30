@@ -34,7 +34,7 @@ std::shared_ptr<mpp::Camera> mpp::Camera::generate(const std::string &device, in
 
 mpp::Camera::~Camera()
 {
-    /** 在派生类中调用pause() */
+    /** 在派生类中调用stop() */
 }
 
 bool mpp::Camera::start()

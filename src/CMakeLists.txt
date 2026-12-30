@@ -7,7 +7,8 @@ target_sources(mpp
         Fragment.cpp
 
         Camera.cpp
-
+        Encoder.cpp
+        
         Factory.cpp
         Library.cpp
         PluginLoader.cpp

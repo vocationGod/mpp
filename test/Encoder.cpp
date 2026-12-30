@@ -1,0 +1,88 @@
+#include <iostream>
+#include <csignal>
+#include <thread>
+
+#include "mpp/Encoder.hpp"
+#include "mpp/Camera.hpp"
+
+#include "mpp/Fragment.hpp"
+#include "mpp/Frame.hpp"
+
+/** 从前端输入拿图送入编码器 */
+static bool stop = false;
+void sighandler(int sig)
+{
+    stop = (sig == SIGINT);
+}
+
+int main(int argc, char* argv[])
+{
+    std::signal(SIGINT, sighandler);
+
+    /** 创建输入设备节点 */
+    auto camera = mpp::Camera::generate("/dev/video11", 1920, 1080, mpp::Format::YUV420SP);
+    if(!camera || !camera->start()) {
+        return -1;
+    }
+
+    /** 创建编码设备节点 */
+    auto encoder = mpp::Encoder::generate(camera->width(), camera->height(), camera->format(), mpp::Media::H264);
+    if(!encoder || !encoder->start()) {
+        return -2;
+    }
+
+    /** 打开输出设备端口 */
+    if(!camera->out() || !camera->out()->resume()) {
+        return -3;
+    }
+
+    /** 打开编码器输入端口 */
+    if(!encoder->in() || !encoder->in()->resume()) {
+        return -4;
+    }
+
+    /** 打开编码器输出端口 */
+    if(!encoder->out() || !encoder->out()->resume()) {
+        return -5;
+    }
+
+    /** 相机线程 */
+    std::thread cameraThread([&](){
+        while(!stop) {
+            auto frame = camera->out()->acquire(100);
+            if(!frame || frame->empty()) {
+                continue;
+            }
+
+            if(!encoder->in()->submit(frame)) {
+                std::cout << "encoder submit error\n";
+            }
+        }
+    });
+
+    /** 编码线程 */
+    int count = 0;
+    std::thread encoderThread([&](){
+        while(!stop) {
+            auto fragment = encoder->out()->acquire(100);
+            if(!fragment || fragment->empty()) {
+                continue;
+            }
+
+            ++count;
+
+            /** 打印输出 */
+            std::cout << "[" << count << "] " << fragment->sizeInBytes() << "\n";
+        }
+    });
+
+    if(cameraThread.joinable()) {
+        cameraThread.join();
+    }
+    
+    if(encoderThread.joinable()) {
+        encoderThread.join();
+    }
+
+    return 0;
+}

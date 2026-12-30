@@ -20,3 +20,6 @@ endfunction()
 
 ##
 mpp_add_demo(Camera)
+
+##
+mpp_add_demo(Encoder)
