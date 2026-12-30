@@ -113,7 +113,7 @@ bool mpp::Library::load()
     d->handle = MPPLoadLibrary(d->path.c_str());
     if(!d->handle) {
         auto err = MPPGetLastError();
-        d->errorString = d->path + " " + (err ? err : "library open error");
+        d->errorString = (err ? err : d->path + " library open error");
         return false;
     }
 
@@ -129,7 +129,7 @@ bool mpp::Library::unload()
 
     if(!MPPFreeLibrary(d->handle)) {
         auto err = MPPGetLastError();
-        d->errorString = d->path + " " + (err ? err : "library close error");
+        d->errorString = (err ? err : d->path + " library close error");
         return false;
     }
 
@@ -177,7 +177,7 @@ void *mpp::Library::resolve(const char *symbol)
     auto sym = MPPGetProcAddress(d->handle, symbol);
     auto err = MPPGetLastError();
     if(err) {
-        d->errorString = d->path + " " + err;
+        d->errorString = err;
         return nullptr;
     }
 
