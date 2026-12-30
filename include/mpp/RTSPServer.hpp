@@ -1,5 +1,6 @@
 #pragma once
 #include <mpp/Compiler.hpp>
+#include <mpp/Media.hpp>
 #include <mpp/In.hpp>
 
 namespace mpp {
@@ -10,7 +11,7 @@ public:
     using In = mpp::In<Fragment>;
 
 public:
-    static std::shared_ptr<RTSPServer> generate(int port);
+    static std::shared_ptr<RTSPServer> generate(int port, Media media);
     virtual ~RTSPServer();
 
 public:
@@ -22,6 +23,8 @@ public:
     virtual std::shared_ptr<In> in(const std::string& stream) = 0;
     /** 运行状态 */
     bool isRunning() const;
+    /** 编码类型 */
+    Media media() const;
     /** 端口 */
     int port() const;
 

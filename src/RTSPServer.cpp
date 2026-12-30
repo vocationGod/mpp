@@ -7,18 +7,21 @@ class mpp::RTSPServer::Private
 private:
     /** 运行状态 */
     bool isRunning = false;
+    /** 编码类型 */
+    Media media = Media::NONE;
     /** 端口 */
     int port = -1;
 };
 
-std::shared_ptr<mpp::RTSPServer> mpp::RTSPServer::generate(int port)
+std::shared_ptr<mpp::RTSPServer> mpp::RTSPServer::generate(int port, Media media)
 {
-    if(port <= 0 || port >= 65535) {
+    if(port <= 0 || port >= 65535 || media == Media::NONE) {
         return nullptr;
     }
 
     return Factory::generate<RTSPServer>("MPP_RTSPSERVER_DIR", MPP_STR(MPP_REGISTER_RTSPSERVER_MOD), [&](RTSPServer* server){
         server->d->port    = port;
+        server->d->media   = media;
     });
 }
 
@@ -40,6 +43,11 @@ bool mpp::RTSPServer::stop()
 bool mpp::RTSPServer::isRunning() const
 {
     return d->isRunning;
+}
+
+mpp::Media mpp::RTSPServer::media() const
+{
+    return d->media;
 }
 
 int mpp::RTSPServer::port() const
