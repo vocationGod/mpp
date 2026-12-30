@@ -37,6 +37,11 @@ bool mpp::RTSPServer::stop()
     return !(d->isRunning = false);
 }
 
+bool mpp::RTSPServer::isRunning() const
+{
+    return d->isRunning;
+}
+
 int mpp::RTSPServer::port() const
 {
     return d->port;
