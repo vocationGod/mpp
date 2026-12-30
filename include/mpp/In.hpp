@@ -27,6 +27,10 @@ public:
 
     bool submit(const std::shared_ptr<T>& datagram, int timeout = 0)
     {
+        if(!isRunning()) {
+            return false;
+        }
+
         return (!datagram || datagram->empty() || !m_delegator) ? false : m_delegator(datagram, timeout);
     }
 

@@ -27,6 +27,10 @@ public:
 
     std::shared_ptr<T> acquire(int timeout = -1)
     {
+        if(!isRunning()) {
+            return nullptr;
+        }
+
         return (!m_delegator) ? nullptr : m_delegator(timeout);
     }
 
