@@ -13,7 +13,7 @@ public:
     using In  = mpp::In<Frame>;
 
 public:
-    static std::shared_ptr<Encoder> gen();
+    static std::shared_ptr<Encoder> generate();
     virtual ~Encoder();
 
 public:

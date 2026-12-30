@@ -38,7 +38,7 @@ int main(int argc, char* argv[])
 
         /** 如果支持冻结功能则每取1000帧翻转冻结一次前端输入设备 */
         ++count;
-        if(count % 1000) {
+        if(count % 1000 == 0) {
             auto ctrl = endpoint->query<mpp::Freeze>();
             if(ctrl) {
                 ctrl->setFrozen(!ctrl->isFrozen());

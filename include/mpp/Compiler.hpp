@@ -71,12 +71,12 @@
 #define MPP_REGISTER_DESTRUCTOR         ____destructor____
 #define MPP_REGISTER_TYPEINFO           ____typeinfo____
 
-#define MPP_REGISTER_CAMERA_MOD         mpp.typeinfo.vi
-#define MPP_REGISTER_SCREEN_MOD         mpp.typeinfo.vo
-#define MPP_REGISTER_ENCODER_MOD        mpp.typeinfo.venc
-#define MPP_REGISTER_DECODER_MOD        mpp.typeinfo.vdec
-#define MPP_REGISTER_PROCESSOR_MOD      mpp.typeinfo.vpss
-#define MPP_REGISTER_RTSPSERVER_MOD     mpp.typeinfo.rtsp
+#define MPP_REGISTER_CAMERA_MOD         vi
+#define MPP_REGISTER_SCREEN_MOD         vo
+#define MPP_REGISTER_ENCODER_MOD        venc
+#define MPP_REGISTER_DECODER_MOD        vdec
+#define MPP_REGISTER_PROCESSOR_MOD      vpss
+#define MPP_REGISTER_RTSPSERVER_MOD     rtspserver
 
 #define MPP_REGISTER(T, IFace, Mod) \
     extern "C" MPP_REGISTER_API IFace*      MPP_REGISTER_CONSTRUCTOR() { try { return new T(); } catch(...) { return nullptr; } } \
