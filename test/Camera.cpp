@@ -2,6 +2,8 @@
 #include <csignal>
 
 #include "mpp/ctrls/Freeze.hpp"
+#include "mpp/ctrls/Flip.hpp"
+
 #include "mpp/Camera.hpp"
 #include "mpp/Frame.hpp"
 
@@ -42,6 +44,38 @@ int main(int argc, char* argv[])
             auto ctrl = endpoint->query<mpp::Freeze>();
             if(ctrl) {
                 ctrl->setFrozen(!ctrl->isFrozen());
+            }
+        }
+
+        /** 如果支持翻转则间隔500帧进行一次水平翻转 */
+        if(count % 500 == 0) {
+            auto ctrl = endpoint->query<mpp::Flip>();
+            if(ctrl) {
+                ctrl->setFlip(mpp::Flip::Horizontal);
+            }
+        }
+
+        /** 如果支持翻转则间隔1000帧进行一次垂直翻转 */
+        if(count % 1000 == 0) {
+            auto ctrl = endpoint->query<mpp::Flip>();
+            if(ctrl) {
+                ctrl->setFlip(mpp::Flip::Vertial);
+            }
+        }
+
+        /** 如果支持翻转则间隔1500帧进行一次水平、垂直翻转 */
+        if(count % 1500 == 0) {
+            auto ctrl = endpoint->query<mpp::Flip>();
+            if(ctrl) {
+                ctrl->setFlip(mpp::Flip::Horizontal | mpp::Flip::Vertial);
+            }
+        }
+
+        /** 如果支持翻转则间隔2000帧进行一次取消翻转 */
+        if(count % 2000 == 0) {
+            auto ctrl = endpoint->query<mpp::Flip>();
+            if(ctrl) {
+                ctrl->setFlip(mpp::Flip::Orientations());
             }
         }
 
