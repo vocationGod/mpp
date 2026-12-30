@@ -1,4 +1,5 @@
 #include "Library.hpp"
+#include "Compiler.hpp"
 #include <cstdint>
 #include <cstdio>
 #ifdef MPP_WIN_OS
