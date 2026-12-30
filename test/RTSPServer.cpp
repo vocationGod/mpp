@@ -131,7 +131,7 @@ int main(int argc, char* argv[])
     }
 #else 
     if(camera->out()->descriptor() < 0 || encoder->out()->descriptor() < 0) {
-        return -6;
+        return -10;
     }
 
     std::vector<pollfd> fdList;
