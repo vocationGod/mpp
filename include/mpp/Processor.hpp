@@ -12,7 +12,7 @@ public:
     using In  = mpp::In<Frame>;
 
 public:
-    static std::shared_ptr<Processor> gen();
+    static std::shared_ptr<Processor> gen(int capacity = 5);
     virtual ~Processor();
 
 public:
@@ -24,6 +24,12 @@ public:
     virtual std::shared_ptr<In> in(int index = 0) = 0;
     /** need override */
     virtual std::shared_ptr<Out> out(int index = 0) = 0;
+
+public:
+    /** 队列容量 */
+    int capacity() const;
+    /** 运行状态 */
+    bool isRunning() const;
 
 protected:
     /** internal */

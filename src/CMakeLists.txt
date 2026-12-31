@@ -9,6 +9,7 @@ target_sources(mpp
         Camera.cpp
         Encoder.cpp
         Decoder.cpp
+        Processor.cpp
         RTSPServer.cpp
         
         Factory.cpp
