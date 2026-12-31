@@ -25,4 +25,7 @@ mpp_add_demo(Camera)
 mpp_add_demo(Encoder)
 
 ##
+mpp_add_demo(Decoder)
+
+##
 mpp_add_demo(RTSPServer)
