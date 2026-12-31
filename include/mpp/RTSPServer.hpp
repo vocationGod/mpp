@@ -21,6 +21,8 @@ public:
     virtual bool stop();
     /** need override */
     virtual std::shared_ptr<In> in(const std::string& stream) = 0;
+
+public:
     /** 运行状态 */
     bool isRunning() const;
     /** 编码类型 */
