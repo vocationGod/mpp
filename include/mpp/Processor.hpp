@@ -12,7 +12,7 @@ public:
     using In  = mpp::In<Frame>;
 
 public:
-    static std::shared_ptr<Processor> generate(int capacity = 5);
+    static std::shared_ptr<Processor> generate(int srcFramerate = -1, int dstFramerate = -1, int capacity = 10);
     virtual ~Processor();
 
 public:
@@ -30,6 +30,10 @@ public:
     int capacity() const;
     /** 运行状态 */
     bool isRunning() const;
+    /** 输入帧率 */
+    int srcFramerate() const;
+    /** 输出帧率 */
+    int dstFramerate() const;
 
 protected:
     /** internal */
