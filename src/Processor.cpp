@@ -11,7 +11,7 @@ private:
     int capacity = 0;
 };
 
-std::shared_ptr<mpp::Processor> mpp::Processor::gen(int capacity)
+std::shared_ptr<mpp::Processor> mpp::Processor::generate(int capacity)
 {
     if(capacity < 2) {
         return nullptr;

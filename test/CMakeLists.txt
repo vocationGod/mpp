@@ -28,4 +28,7 @@ mpp_add_demo(Encoder)
 mpp_add_demo(Decoder)
 
 ##
+mpp_add_demo(Processor)
+
+##
 mpp_add_demo(RTSPServer)

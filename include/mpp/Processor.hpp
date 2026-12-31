@@ -12,7 +12,7 @@ public:
     using In  = mpp::In<Frame>;
 
 public:
-    static std::shared_ptr<Processor> gen(int capacity = 5);
+    static std::shared_ptr<Processor> generate(int capacity = 5);
     virtual ~Processor();
 
 public:

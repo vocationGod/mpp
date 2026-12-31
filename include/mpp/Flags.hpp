@@ -64,6 +64,6 @@ template <typename E, std::enable_if_t<enum_enable_operators<E>::value, int> = 0
 { 
     return Flags<E>(static_cast<E>(~static_cast<typename Flags<E>::value_type>(rhs)));
 }
-
-#define MPP_FLAGS_ENABLE_OPERATORS(E) template <> struct enum_enable_operators<E> { static constexpr bool value = true; };
 }
+
+#define MPP_FLAGS_ENABLE_OPERATORS(E) template <> struct mpp::enum_enable_operators<E> { static constexpr bool value = true; };

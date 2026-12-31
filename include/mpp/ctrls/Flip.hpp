@@ -17,9 +17,8 @@ public:
     virtual Orientations flip() const = 0;
     virtual bool setFlip(Orientations orientations) = 0;    
 };
-
-MPP_FLAGS_ENABLE_OPERATORS(Flip::Orientation)
 }
+MPP_FLAGS_ENABLE_OPERATORS(mpp::Flip::Orientation)
 
 #ifdef Flip_iid
 #undef Flip_iid
