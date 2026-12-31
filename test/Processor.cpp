@@ -32,7 +32,7 @@ int main(int argc, char* argv[])
     }
 
     /** 创建VPSS设备节点 */
-    auto processor = mpp::Processor::generate(30, 60);
+    auto processor = mpp::Processor::generate();
     if(!processor || !processor->start()) {
         return -2;
     }
