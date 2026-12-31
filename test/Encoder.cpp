@@ -3,11 +3,7 @@
 #include <thread>
 #include <vector>
 
-#include "mpp/Encoder.hpp"
-#include "mpp/Camera.hpp"
-
-#include "mpp/Fragment.hpp"
-#include "mpp/Frame.hpp"
+#include <mpp.hpp>
 
 #ifdef MPP_LINUX_OS
 #include <poll.h>

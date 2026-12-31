@@ -1,11 +1,7 @@
 #include <iostream>
 #include <csignal>
 
-#include "mpp/ctrls/Freeze.hpp"
-#include "mpp/ctrls/Flip.hpp"
-
-#include "mpp/Camera.hpp"
-#include "mpp/Frame.hpp"
+#include <mpp.hpp>
 
 /** 从前端输入取图，如果支持冻结功能则每取1000帧翻转冻结一次前端输入设备 */
 static bool stop = false;

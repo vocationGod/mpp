@@ -1,14 +1,7 @@
 #include <iostream>
 #include <csignal>
 
-#include "mpp/ctrls/Resolution.hpp"
-
-#include "mpp/Processor.hpp"
-#include "mpp/Camera.hpp"
-#include "mpp/Frame.hpp"
-
-#include "mpp/ctrls/Framerate.hpp"
-#include "mpp/ctrls/Flip.hpp"
+#include <mpp.hpp>
 
 #ifdef MPP_LINUX_OS
 #include <poll.h>
